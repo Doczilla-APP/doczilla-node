@@ -25,16 +25,16 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 26
 
       - name: yarn install
         if: steps.cache.outputs.cache-hit != 'true'
         shell: bash
-        run: yarn install --immutable
+        run: node .yarn/releases/yarn-4.13.0.cjs install --immutable
 
       - name: Build
         shell: bash
-        run: yarn build
+        run: node .yarn/releases/yarn-4.13.0.cjs build
 
   test:
     name: Test (${{ matrix.node }})
@@ -44,9 +44,8 @@ jobs:
         os:
           - "ubuntu-latest"
         node:
+          - "26"
           - "24"
-          - "22"
-          - "20"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -71,4 +70,4 @@ jobs:
             cache-node-modules-
 
       - name: Test
-        run: yarn test
+        run: node .yarn/releases/yarn-4.13.0.cjs test

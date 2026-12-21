@@ -28,16 +28,16 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 26
 
       - name: yarn install
         if: steps.cache.outputs.cache-hit != 'true'
         shell: bash
-        run: yarn install --immutable
+        run: node .yarn/releases/yarn-4.13.0.cjs install --immutable
 
       - name: Build
         shell: bash
-        run: yarn build
+        run: node .yarn/releases/yarn-4.13.0.cjs build
 
       - name: Conventional Changelog Action
         id: changelog

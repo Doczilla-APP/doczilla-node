@@ -3,11 +3,12 @@
     "declaration": true,
     "target": "ES6",
     "module": "commonjs",
+    "strict": false,
     "noImplicitAny": true,
     "esModuleInterop": true,
     "outDir": "dist",
     "rootDir": "src/",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "typeRoots": [
       "node_modules/@types"
