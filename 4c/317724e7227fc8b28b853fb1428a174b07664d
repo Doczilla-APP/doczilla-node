@@ -1,0 +1,21 @@
+.github/workflows/pr.yml
+  s_a126455899ca6d::t_7706cb28cbfd4c 28,33,37,47,73
+.github/workflows/release.yml
+  s_a126455899ca6d::t_3aca9aa87cff1a 31,36,40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4c317724e7227fc8b28b853fb1428a174b07664d",
+  "prompts": {},
+  "sessions": {
+    "s_a126455899ca6d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29878-da0d-7690-8fcc-bb700ed22d8f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Tycho Bokdam <tycho@palmtreecoding.com>"
+    }
+  }
+}
