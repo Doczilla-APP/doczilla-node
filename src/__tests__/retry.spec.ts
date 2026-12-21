@@ -39,7 +39,7 @@ function encodedBody(): TemplateVariables {
 describe.each(['pdf', 'screenshot', 'template generation', 'template create', 'template update'])('%s encoding', service => {
   function setup() {
     const client = axios.create()
-    const mock = new MockAdapter(client)
+    const mock = new MockAdapter(client as ConstructorParameters<typeof MockAdapter>[0])
     const template = new TemplateService(client)
     const requests: Record<string, (body: TemplateVariables) => Promise<unknown>> = {
       pdf: body => new PdfService(client).direct(body),

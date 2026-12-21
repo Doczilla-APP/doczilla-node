@@ -9,7 +9,7 @@ import { TemplateService } from '../services/TemplateService'
 
 describe('Request configuration', () => {
   const client = axios.create()
-  const mock = new MockAdapter(client)
+  const mock = new MockAdapter(client as ConstructorParameters<typeof MockAdapter>[0])
   const pdf = new PdfService(client)
   const screenshot = new ScreenshotService(client)
   const template = new TemplateService(client)

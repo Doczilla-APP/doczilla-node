@@ -31,7 +31,7 @@ export class BaseService {
     remaining: 'x-ratelimit-remaining'
   }
 
-  constructor(private readonly client: Axios) {}
+  constructor(private readonly client: InstanceType<typeof Axios>) {}
 
   protected async request<T>(method: Method, url: string, requestBody?: object, config: AxiosRequestConfig = {}, retries = 1, encodeBody = true): Promise<T> {
     try {
@@ -98,7 +98,7 @@ export class BaseService {
     }
   }
 
-  private processRateLimit(headers: AxiosHeaders) {
+  private processRateLimit(headers: InstanceType<typeof AxiosHeaders>) {
     this.rateLimit = {
       limit: parseInt(`${headers.get(this.rateLimitHeaders.limit)}`, 10) || this.rateLimit.limit,
       remaining: parseInt(`${headers.get(this.rateLimitHeaders.remaining)}`, 10) || this.rateLimit.remaining,

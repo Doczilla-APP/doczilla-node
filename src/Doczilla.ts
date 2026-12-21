@@ -1,4 +1,4 @@
-import axios, { Axios } from 'axios'
+import axios, { type AxiosInstance } from 'axios'
 
 import { version } from '../package.json'
 import { PdfService } from './services/PdfService'
@@ -12,7 +12,7 @@ interface DoczillaOptions {
 
 export default class Doczilla {
 
-  private readonly client: Axios
+  private readonly client: AxiosInstance
 
   public readonly pdf: PdfService
   public readonly screenshot: ScreenshotService
